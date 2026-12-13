@@ -1,9 +1,9 @@
 package De06.librarysystem.commands;
 
-import java.time.LocalDate;
-
 import De06.librarysystem.main.LibraryException;
 import De06.librarysystem.model.Library;
+import De06.librarysystem.model.Patron;
+import java.time.LocalDate;
 
 public class AddPatron implements Command {
 
@@ -17,7 +17,14 @@ public class AddPatron implements Command {
 
     @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {
-        // TODO: implementation here
+        // new id = the highest existing id + 1 (patrons are sorted, so the last one is highest)
+        int maxId = 0;
+        if (library.getPatrons().size() > 0) {
+            int lastIndex = library.getPatrons().size() - 1;
+            maxId = library.getPatrons().get(lastIndex).getId();
+        }
+        Patron patron = new Patron(++maxId, name, phone);
+        library.addPatron(patron);
+        System.out.println("Patron #" + patron.getId() + " added.");
     }
 }
- 
